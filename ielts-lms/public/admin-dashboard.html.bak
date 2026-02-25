@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - IELTS Master</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-brand">Admin Panel</div>
+      <ul class="sidebar-menu">
+        <li><a href="#dashboard" class="sidebar-link active" onclick="showSection('dashboard')">📊 Dashboard</a></li>
+        <li><a href="#courses" class="sidebar-link" onclick="showSection('courses')">📚 Courses</a></li>
+        <li><a href="#students" class="sidebar-link" onclick="showSection('students')">👥 Students</a></li>
+        <li><a href="#enrollments" class="sidebar-link" onclick="showSection('enrollments')">📋 Enrollments</a></li>
+        <li><a href="#materials" class="sidebar-link" onclick="showSection('materials')">📖 Materials</a></li>
+        <li><a href="#assignments" class="sidebar-link" onclick="showSection('assignments')">✏️ Assignments</a></li>
+        <li><a href="#mock-tests" class="sidebar-link" onclick="showSection('mock-tests')">🎯 Mock Tests</a></li>
+      </ul>
+      <div class="sidebar-logout">
+        <button class="btn btn-primary btn-block btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: var(--primary-blue);">Admin Dashboard</h1>
+        <div id="welcome-admin" style="text-align: right; color: #999;">
+          <p>Welcome, <strong id="admin-name">Admin</strong></p>
+        </div>
+      </div>
+
+      <!-- Dashboard Overview -->
+      <div id="section-dashboard">
+        <div class="grid-4">
+          <div class="dashboard-card">
+            <h3>Total Courses</h3>
+            <div style="font-size: 32px; color: var(--accent-gold); font-weight: bold;" id="stat-courses">0</div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Total Students</h3>
+            <div style="font-size: 32px; color: #3b82f6; font-weight: bold;" id="stat-students">0</div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Total Enrollments</h3>
+            <div style="font-size: 32px; color: #ef4444; font-weight: bold;" id="stat-enrollments">0</div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Active Users</h3>
+            <div style="font-size: 32px; color: #10b981; font-weight: bold;" id="stat-active">0</div>
+          </div>
+        </div>
+
+        <h2 style="color: var(--primary-blue); margin-top: 40px; margin-bottom: 25px;">Quick Stats</h2>
+        <div class="grid-2">
+          <div class="dashboard-card">
+            <h3>Recent Courses</h3>
+            <div id="recent-courses-list" style="margin-top: 15px;">Loading...</div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Latest Enrollments</h3>
+            <div id="recent-enrollments-list" style="margin-top: 15px;">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses Management -->
+      <div id="section-courses" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Manage Courses</h2>
+        
+        <div class="dashboard-card" style="margin-bottom: 25px;">
+          <h3>Add New Course</h3>
+          <form id="course-form" style="margin-top: 20px;">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="course-title">Course Title</label>
+                <input type="text" id="course-title" required placeholder="e.g., IELTS Reading Mastery">
+              </div>
+              <div class="form-group">
+                <label for="course-module">Module</label>
+                <select id="course-module" required>
+                  <option value="">Select Module</option>
+                  <option value="Reading">Reading</option>
+                  <option value="Writing">Writing</option>
+                  <option value="Listening">Listening</option>
+                  <option value="Speaking">Speaking</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="course-level">Level</label>
+                <select id="course-level" required>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="course-price">Price ($)</label>
+                <input type="number" id="course-price" step="0.01" value="0" placeholder="0 for free">
+              </div>
+              <div class="form-group">
+                <label for="course-duration">Duration (weeks)</label>
+                <input type="number" id="course-duration" value="4">
+              </div>
+              <div style="margin-top: auto;">
+                <button type="submit" class="btn btn-primary btn-block">Create Course</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="course-description">Description</label>
+              <textarea id="course-description" required placeholder="Course description..." style="min-height: 100px;"></textarea>
+            </div>
+          </form>
+        </div>
+
+        <h3 style="color: var(--primary-blue); margin-bottom: 15px;">All Courses</h3>
+        <div style="overflow-x: auto;">
+          <table id="courses-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Module</th>
+                <th>Level</th>
+                <th>Price</th>
+                <th>Instructor</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courses-tbody">
+              <tr><td colspan="6" style="text-align: center;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Students Management -->
+      <div id="section-students" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Students</h2>
+        <div style="overflow-x: auto;">
+          <table id="students-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Joined Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody">
+              <tr><td colspan="4" style="text-align: center;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Enrollments -->
+      <div id="section-enrollments" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Enrollments</h2>
+        <div style="overflow-x: auto;">
+          <table id="enrollments-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Course</th>
+                <th>Enrollment Date</th>
+                <th>Progress</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="enrollments-tbody">
+              <tr><td colspan="5" style="text-align: center;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Materials Upload -->
+      <div id="section-materials" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Upload Study Materials</h2>
+        
+        <div class="dashboard-card" style="margin-bottom: 25px;">
+          <form id="material-form">
+            <div class="form-group">
+              <label for="material-course">Select Course</label>
+              <select id="material-course" required></select>
+            </div>
+            <div class="form-group">
+              <label for="material-title">Title</label>
+              <input type="text" id="material-title" required placeholder="Material title">
+            </div>
+            <div class="form-group">
+              <label for="material-description">Description</label>
+              <textarea id="material-description" placeholder="Brief description..." style="min-height: 80px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="material-file">Upload File (PDF, DOC, Images)</label>
+              <input type="file" id="material-file" required accept=".pdf,.doc,.docx,.jpg,.png,.gif,.mp4">
+            </div>
+            <button type="submit" class="btn btn-primary">Upload Material</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Assignments Management -->
+      <div id="section-assignments" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Create Assignment</h2>
+        
+        <div class="dashboard-card" style="margin-bottom: 25px;">
+          <form id="assignment-form">
+            <div class="form-group">
+              <label for="assign-course">Select Course</label>
+              <select id="assign-course" required></select>
+            </div>
+            <div class="form-group">
+              <label for="assign-title">Assignment Title</label>
+              <input type="text" id="assign-title" required placeholder="e.g., Essay Writing Task">
+            </div>
+            <div class="form-group">
+              <label for="assign-description">Description</label>
+              <textarea id="assign-description" required placeholder="Give detailed instructions..." style="min-height: 100px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="assign-due">Due Date</label>
+              <input type="datetime-local" id="assign-due">
+            </div>
+            <button type="submit" class="btn btn-primary">Create Assignment</button>
+          </form>
+        </div>
+
+        <h3 style="color: var(--primary-blue); margin-bottom: 15px;">Assignment Submissions</h3>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="assignment-select">View Submissions For:</label>
+          <select id="assignment-select" onchange="loadSubmissions()" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; max-width: 300px;">
+            <option value="">-- Select Assignment --</option>
+          </select>
+        </div>
+        <div id="submissions-container" class="grid-2">
+          <p style="grid-column: 1/-1; text-align: center; color: #999;">Select an assignment to view submissions</p>
+        </div>
+      </div>
+
+      <!-- Mock Tests -->
+      <div id="section-mock-tests" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Create Mock Test</h2>
+        
+        <div class="dashboard-card">
+          <form id="mocktest-form">
+            <div class="form-group">
+              <label for="mocktest-course">Select Course</label>
+              <select id="mocktest-course" required></select>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="mocktest-title">Test Title</label>
+                <input type="text" id="mocktest-title" required placeholder="Mock Test 1">
+              </div>
+              <div class="form-group">
+                <label for="mocktest-duration">Duration (minutes)</label>
+                <input type="number" id="mocktest-duration" value="60" min="1">
+              </div>
+              <div class="form-group">
+                <label for="mocktest-marks">Total Marks</label>
+                <input type="number" id="mocktest-marks" value="100" min="1">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mocktest-description">Description</label>
+              <textarea id="mocktest-description" placeholder="Test details..." style="min-height: 80px;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Mock Test</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Container -->
+  <div id="alert-container" style="position: fixed; top: 80px; right: 20px; z-index: 1000;"></div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    let currentAdmin = null;
+    let allCourses = [];
+    let allStudents = [];
+    let allEnrollments = [];
+
+    async function initDashboard() {
+      try {
+        currentAdmin = await checkAuth();
+        if (!currentAdmin || currentAdmin.role !== 'admin') {
+          redirectTo('/auth/login');
+          return;
+        }
+
+        document.getElementById('admin-name').textContent = currentAdmin.name;
+
+        // Load data
+        await loadAllData();
+        setupEventListeners();
+        populateCourseSelects();
+      } catch (error) {
+        console.error('Error initializing:', error);
+        redirectTo('/auth/login');
+      }
+    }
+
+    async function loadAllData() {
+      try {
+        allCourses = await Admin.getAllCourses();
+        allStudents = await Admin.getStudents();
+        allEnrollments = await Admin.getEnrollments();
+
+        updateStats();
+        displayCourses();
+        displayStudents();
+        displayEnrollments();
+      } catch (error) {
+        console.error('Error loading data:', error);
+      }
+    }
+
+    function updateStats() {
+      document.getElementById('stat-courses').textContent = allCourses.length;
+      document.getElementById('stat-students').textContent = allStudents.length;
+      document.getElementById('stat-enrollments').textContent = allEnrollments.length;
+      document.getElementById('stat-active').textContent = allEnrollments.filter(e => e.status === 'active').length;
+    }
+
+    function displayCourses() {
+      const tbody = document.getElementById('courses-tbody');
+      tbody.innerHTML = allCourses.map(course => `
+        <tr>
+          <td><strong>${course.title}</strong></td>
+          <td>${course.module}</td>
+          <td>${course.level}</td>
+          <td>$${course.price}</td>
+          <td>${course.instructor_name || 'Admin'}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="editCourse(${course.id})">Edit</button>
+            <button class="btn btn-secondary btn-sm" style="background: #ef4444;" onclick="deleteCourse(${course.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function displayStudents() {
+      const tbody = document.getElementById('students-tbody');
+      tbody.innerHTML = allStudents.map(student => `
+        <tr>
+          <td>${student.name}</td>
+          <td>${student.email}</td>
+          <td>${formatDate(student.created_at)}</td>
+          <td><span class="badge badge-success">Active</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function displayEnrollments() {
+      const tbody = document.getElementById('enrollments-tbody');
+      tbody.innerHTML = allEnrollments.map(enr => `
+        <tr>
+          <td>${enr.student_name}</td>
+          <td>${enr.course_title}</td>
+          <td>${formatDate(enr.enrollment_date)}</td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 8px; width: 150px;">
+              <div style="flex: 1; height: 6px; background: #e0e0e0; border-radius: 3px;">
+                <div style="height: 100%; width: ${enr.progress}%; background: var(--accent-gold); border-radius: 3px;"></div>
+              </div>
+              <span style="font-size: 12px; font-weight: 600;">${enr.progress}%</span>
+            </div>
+          </td>
+          <td><span class="badge badge-${enr.status === 'active' ? 'success' : 'warning'}">${enr.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function populateCourseSelects() {
+      const options = allCourses.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+      document.getElementById('material-course').innerHTML = '<option value="">-- Select Course --</option>' + options;
+      document.getElementById('assign-course').innerHTML = '<option value="">-- Select Course --</option>' + options;
+      document.getElementById('mocktest-course').innerHTML = '<option value="">-- Select Course --</option>' + options;
+    }
+
+    function setupEventListeners() {
+      document.getElementById('course-form').addEventListener('submit', createCourse);
+      document.getElementById('material-form').addEventListener('submit', uploadMaterial);
+      document.getElementById('assignment-form').addEventListener('submit', createAssignment);
+      document.getElementById('mocktest-form').addEventListener('submit', createMockTest);
+    }
+
+    async function createCourse(e) {
+      e.preventDefault();
+
+      const data = {
+        title: document.getElementById('course-title').value,
+        description: document.getElementById('course-description').value,
+        module: document.getElementById('course-module').value,
+        price: document.getElementById('course-price').value || 0,
+        durationWeeks: document.getElementById('course-duration').value || 4,
+        level: document.getElementById('course-level').value
+      };
+
+      try {
+        await Admin.createCourse(data.title, data.description, data.module, data.price, data.durationWeeks, data.level);
+        showAlert('Course created successfully!', 'success');
+        document.getElementById('course-form').reset();
+        await loadAllData();
+      } catch (error) {
+        showAlert(error.message || 'Failed to create course', 'error');
+      }
+    }
+
+    async function uploadMaterial(e) {
+      e.preventDefault();
+
+      const file = document.getElementById('material-file').files[0];
+      if (!file) {
+        showAlert('Please select a file', 'error');
+        return;
+      }
+
+      try {
+        await Admin.uploadMaterial(
+          document.getElementById('material-course').value,
+          document.getElementById('material-title').value,
+          document.getElementById('material-description').value,
+          file
+        );
+        showAlert('Material uploaded successfully!', 'success');
+        document.getElementById('material-form').reset();
+      } catch (error) {
+        showAlert(error.message || 'Failed to upload material', 'error');
+      }
+    }
+
+    async function createAssignment(e) {
+      e.preventDefault();
+
+      try {
+        await Admin.createAssignment(
+          document.getElementById('assign-course').value,
+          document.getElementById('assign-title').value,
+          document.getElementById('assign-description').value,
+          document.getElementById('assign-due').value || null
+        );
+        showAlert('Assignment created successfully!', 'success');
+        document.getElementById('assignment-form').reset();
+      } catch (error) {
+        showAlert(error.message || 'Failed to create assignment', 'error');
+      }
+    }
+
+    async function createMockTest(e) {
+      e.preventDefault();
+
+      try {
+        await Admin.createMockTest(
+          document.getElementById('mocktest-course').value,
+          document.getElementById('mocktest-title').value,
+          document.getElementById('mocktest-description').value,
+          document.getElementById('mocktest-duration').value || 60,
+          document.getElementById('mocktest-marks').value || 100
+        );
+        showAlert('Mock test created successfully!', 'success');
+        document.getElementById('mocktest-form').reset();
+      } catch (error) {
+        showAlert(error.message || 'Failed to create mock test', 'error');
+      }
+    }
+
+    function editCourse(courseId) {
+      alert('Edit course functionality can be implemented');
+    }
+
+    function deleteCourse(courseId) {
+      if (confirm('Are you sure you want to delete this course?')) {
+        Admin.deleteCourse(courseId).then(() => {
+          showAlert('Course deleted!', 'success');
+          loadAllData();
+        }).catch(error => showAlert(error.message, 'error'));
+      }
+    }
+
+    function loadSubmissions() {
+      alert('Load submissions functionality');
+    }
+
+    function showSection(section) {
+      document.querySelectorAll('[id^="section-"]').forEach(el => el.style.display = 'none');
+      document.getElementById(`section-${section}`).style.display = 'block';
+
+      document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function logout() {
+      Auth.logout().then(() => redirectTo('/'));
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>

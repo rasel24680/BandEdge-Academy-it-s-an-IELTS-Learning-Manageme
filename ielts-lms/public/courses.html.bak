@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - IELTS Master</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">🎓 IELTS Master</div>
+      <ul id="nav-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses" class="active">Courses</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li id="auth-links">
+          <a href="/auth/login" class="btn btn-primary">Login</a>
+          <a href="/auth/signup" class="btn btn-secondary">Sign Up</a>
+        </li>
+        <li id="user-info" style="display: none;">
+          <a href="#" id="user-name">User</a>
+          <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+          <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section" style="padding-top: 60px;">
+    <div class="container">
+      <h1 class="section-title">Our Courses</h1>
+
+      <div style="margin-bottom: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-primary btn-sm" onclick="filterCourses('all')">All Courses</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterCourses('Reading')">Reading</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterCourses('Writing')">Writing</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterCourses('Listening')">Listening</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterCourses('Speaking')">Speaking</button>
+      </div>
+
+      <div id="courses-container" class="grid-3">
+        <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+          <div class="spinner" style="margin: 0 auto;"></div>
+          <p style="margin-top: 20px; color: #999;">Loading courses...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About IELTS Master</h4>
+        <p>We are dedicated to helping students achieve their IELTS goals with comprehensive training and expert guidance.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Get Help</h4>
+        <ul>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 IELTS Master. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    let allCourses = [];
+
+    async function loadCourses() {
+      try {
+        const courses = await Courses.getAll();
+        allCourses = courses;
+        displayCourses(allCourses);
+      } catch (error) {
+        console.error('Error loading courses:', error);
+        document.getElementById('courses-container').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: red;">Error loading courses</p>';
+      }
+    }
+
+    function filterCourses(module) {
+      if (module === 'all') {
+        displayCourses(allCourses);
+      } else {
+        const filtered = allCourses.filter(course => course.module === module);
+        displayCourses(filtered);
+      }
+    }
+
+    function displayCourses(courses) {
+      const container = document.getElementById('courses-container');
+      
+      if (courses.length === 0) {
+        container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">No courses found</p>';
+        return;
+      }
+
+      container.innerHTML = courses.map(course => `
+        <div class="course-card">
+          <div class="course-card-header">
+            <h3>${course.title}</h3>
+          </div>
+          <div class="course-card-body">
+            <span class="course-module">${course.module}</span>
+            <p>${course.description.substring(0, 100)}...</p>
+            <div class="course-meta">
+              <span>📚 ${course.duration_weeks || 4} weeks</span>
+              <span>${course.level}</span>
+            </div>
+            ${course.price > 0 ? `<div class="course-price">$${course.price}</div>` : '<div class="course-price">FREE</div>'}
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <button class="btn btn-primary btn-sm" onclick="viewCourse(${course.id})">View Details</button>
+              <button class="btn btn-secondary btn-sm" onclick="enrollCourse(${course.id})">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewCourse(courseId) {
+      // Could implement course detail page
+      alert('Course details coming soon!');
+    }
+
+    async function enrollCourse(courseId) {
+      try {
+        const user = await checkAuth();
+        if (!user) {
+          redirectTo('/auth/login');
+          return;
+        }
+
+        if (user.role !== 'student') {
+          showAlert('Only students can enroll in courses', 'error');
+          return;
+        }
+
+        const result = await Student.enrollCourse(courseId);
+        showAlert('Successfully enrolled in course!', 'success');
+      } catch (error) {
+        showAlert(error.message || 'Enrollment failed', 'error');
+      }
+    }
+
+    async function initPage() {
+      try {
+        const user = await checkAuth();
+        if (user) {
+          document.getElementById('auth-links').style.display = 'none';
+          document.getElementById('user-info').style.display = 'flex';
+          document.getElementById('user-name').textContent = user.name;
+        }
+      } catch (error) {
+        console.log('User not logged in');
+      }
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await Auth.logout();
+        redirectTo('/');
+      } catch (error) {
+        showAlert('Logout failed', 'error');
+      }
+    });
+
+    loadCourses();
+    initPage();
+  </script>
+</body>
+</html>

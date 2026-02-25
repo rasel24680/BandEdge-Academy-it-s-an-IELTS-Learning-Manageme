@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - IELTS Master</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-brand">Dashboard</div>
+      <ul class="sidebar-menu">
+        <li><a href="#dashboard" class="sidebar-link active" onclick="showSection('dashboard')">🏠 Dashboard</a></li>
+        <li><a href="#courses" class="sidebar-link" onclick="showSection('courses')">📚 My Courses</a></li>
+        <li><a href="#materials" class="sidebar-link" onclick="showSection('materials')">📖 Study Materials</a></li>
+        <li><a href="#assignments" class="sidebar-link" onclick="showSection('assignments')">✏️ Assignments</a></li>
+        <li><a href="#mock-tests" class="sidebar-link" onclick="showSection('mock-tests')">🎯 Mock Tests</a></li>
+        <li><a href="#profile" class="sidebar-link" onclick="showSection('profile')">👤 Profile</a></li>
+      </ul>
+      <div class="sidebar-logout">
+        <button class="btn btn-primary btn-block btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: var(--primary-blue);">Welcome, <span id="user-name">Student</span></h1>
+        <div id="user-greeting" style="text-align: right; color: #999;">
+          <p id="date-time"></p>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div id="section-dashboard">
+        <div class="grid-3">
+          <div class="dashboard-card">
+            <h3>Total Courses</h3>
+            <div style="font-size: 32px; color: var(--accent-gold); font-weight: bold;" id="total-courses">0</div>
+          </div>
+          <div class="dashboard-card">
+            <h3>In Progress</h3>
+            <div style="font-size: 32px; color: #3b82f6; font-weight: bold;" id="in-progress-courses">0</div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Assignments</h3>
+            <div style="font-size: 32px; color: #ef4444; font-weight: bold;" id="pending-assignments">0</div>
+          </div>
+        </div>
+
+        <h2 style="color: var(--primary-blue); margin-top: 40px; margin-bottom: 25px;">Your Recent Courses</h2>
+        <div id="recent-courses-container" class="grid-2">
+          <p style="grid-column: 1/-1; text-align: center; color: #999;">Loading courses...</p>
+        </div>
+      </div>
+
+      <!-- My Courses Section -->
+      <div id="section-courses" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">My Enrolled Courses</h2>
+        <div id="enrolled-courses-container" class="grid-2">
+          <p style="grid-column: 1/-1; text-align: center; color: #999;">Loading courses...</p>
+        </div>
+      </div>
+
+      <!-- Study Materials Section -->
+      <div id="section-materials" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Study Materials</h2>
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+          <label for="course-select-materials" style="display: block; margin-bottom: 10px; font-weight: 600;">Select Course:</label>
+          <select id="course-select-materials" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; max-width: 300px; margin-bottom: 20px;" onchange="loadMaterials()">
+            <option value="">-- Select a Course --</option>
+          </select>
+        </div>
+        <div id="materials-container" class="grid-2">
+          <p style="grid-column: 1/-1; text-align: center; color: #999;">Select a course to view materials</p>
+        </div>
+      </div>
+
+      <!-- Assignments Section -->
+      <div id="section-assignments" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">My Assignments</h2>
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+          <label for="course-select-assignments" style="display: block; margin-bottom: 10px; font-weight: 600;">Select Course:</label>
+          <select id="course-select-assignments" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; max-width: 300px; margin-bottom: 20px;" onchange="loadAssignments()">
+            <option value="">-- Select a Course --</option>
+          </select>
+        </div>
+        <div id="assignments-container" class="grid-2">
+          <p style="grid-column: 1/-1; text-align: center; color: #999;">Select a course to view assignments</p>
+        </div>
+      </div>
+
+      <!-- Mock Tests Section -->
+      <div id="section-mock-tests" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">Mock Tests</h2>
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+          <label for="course-select-tests" style="display: block; margin-bottom: 10px; font-weight: 600;">Select Course:</label>
+          <select id="course-select-tests" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; max-width: 300px; margin-bottom: 20px;" onchange="loadMockTests()">
+            <option value="">-- Select a Course --</option>
+          </select>
+        </div>
+        <div id="mock-tests-container" class="grid-2">
+          <p style="grid-column: 1/-1; text-align: center; color: #999;">Select a course to view mock tests</p>
+        </div>
+      </div>
+
+      <!-- Profile Section -->
+      <div id="section-profile" style="display: none;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 25px;">My Profile</h2>
+        <div class="grid-2">
+          <div class="dashboard-card">
+            <h3>Account Information</h3>
+            <div style="margin-top: 20px;">
+              <p><strong>Name:</strong></p>
+              <p id="profile-name" style="color: #666; margin-bottom: 15px;">-</p>
+
+              <p><strong>Email:</strong></p>
+              <p id="profile-email" style="color: #666; margin-bottom: 15px;">-</p>
+
+              <p><strong>Role:</strong></p>
+              <p id="profile-role" style="color: #666;">Student</p>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Account Settings</h3>
+            <div style="margin-top: 20px;">
+              <form id="profile-form">
+                <div class="form-group">
+                  <label>Biography</label>
+                  <textarea id="profile-bio" placeholder="Tell us about yourself..." style="min-height: 100px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    let currentUser = null;
+    let enrolledCourses = [];
+
+    async function initDashboard() {
+      try {
+        currentUser = await checkAuth();
+        if (!currentUser || currentUser.role !== 'student') {
+          redirectTo('/auth/login');
+          return;
+        }
+
+        document.getElementById('user-name').textContent = currentUser.name;
+        document.getElementById('profile-name').textContent = currentUser.name;
+        document.getElementById('profile-email').textContent = currentUser.email;
+
+        // Load enrolled courses
+        enrolledCourses = await Student.getEnrolledCourses();
+        loadDashboard();
+        populateCourseSelects();
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+      } catch (error) {
+        console.error('Error initializing dashboard:', error);
+        redirectTo('/auth/login');
+      }
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+      document.getElementById('date-time').textContent = now.toLocaleString();
+    }
+
+    async function loadDashboard() {
+      document.getElementById('total-courses').textContent = enrolledCourses.length;
+      document.getElementById('in-progress-courses').textContent = enrolledCourses.filter(c => c.status === 'active').length;
+
+      const assignments = await Courses.getAssignments(enrolledCourses[0]?.course_id || 0).catch(() => []);
+      document.getElementById('pending-assignments').textContent = assignments.length;
+
+      displayRecentCourses();
+    }
+
+    function displayRecentCourses() {
+      const container = document.getElementById('recent-courses-container');
+      
+      if (enrolledCourses.length === 0) {
+        container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">You haven\'t enrolled in any courses yet. <a href="/courses">Browse courses</a></p>';
+        return;
+      }
+
+      container.innerHTML = enrolledCourses.slice(0, 4).map(course => `
+        <div class="course-card">
+          <div class="course-card-header">
+            <h3>${course.title}</h3>
+          </div>
+          <div class="course-card-body">
+            <span class="course-module">${course.module}</span>
+            <div style="margin: 15px 0;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span>Progress</span>
+                <span>${course.progress || 0}%</span>
+              </div>
+              <div style="background: #e0e0e0; height: 8px; border-radius: 4px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, var(--accent-gold) 0%, #f59e0b 100%); height: 100%; width: ${course.progress || 0}%;"></div>
+              </div>
+            </div>
+            <p style="color: #999; font-size: 13px; margin-top: 10px;">Enrolled: ${formatDate(course.enrollment_date)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateCourseSelects() {
+      const courseOptions = enrolledCourses.map(c => `<option value="${c.course_id}">${c.title}</option>`).join('');
+      
+      document.getElementById('course-select-materials').innerHTML = '<option value="">-- Select a Course --</option>' + courseOptions;
+      document.getElementById('course-select-assignments').innerHTML = '<option value="">-- Select a Course --</option>' + courseOptions;
+      document.getElementById('course-select-tests').innerHTML = '<option value="">-- Select a Course --</option>' + courseOptions;
+    }
+
+    async function loadMaterials() {
+      const courseId = document.getElementById('course-select-materials').value;
+      if (!courseId) {
+        document.getElementById('materials-container').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">Select a course to view materials</p>';
+        return;
+      }
+
+      try {
+        const materials = await Courses.getMaterials(courseId);
+        const container = document.getElementById('materials-container');
+
+        if (materials.length === 0) {
+          container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">No materials available yet</p>';
+          return;
+        }
+
+        container.innerHTML = materials.map(material => `
+          <div class="dashboard-card">
+            <h3>${material.title}</h3>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">${material.description || 'No description'}</p>
+            <p style="color: #999; font-size: 12px; margin-bottom: 15px;">Added: ${formatDate(material.created_at)}</p>
+            <a href="${material.file_path}" target="_blank" class="btn btn-primary btn-sm">Download</a>
+          </div>
+        `).join('');
+      } catch (error) {
+        document.getElementById('materials-container').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: red;">Error loading materials</p>';
+      }
+    }
+
+    async function loadAssignments() {
+      const courseId = document.getElementById('course-select-assignments').value;
+      if (!courseId) {
+        document.getElementById('assignments-container').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">Select a course to view assignments</p>';
+        return;
+      }
+
+      try {
+        const assignments = await Courses.getAssignments(courseId);
+        const container = document.getElementById('assignments-container');
+
+        if (assignments.length === 0) {
+          container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">No assignments yet</p>';
+          return;
+        }
+
+        container.innerHTML = assignments.map(assignment => `
+          <div class="dashboard-card">
+            <h3>${assignment.title}</h3>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">${assignment.description}</p>
+            <p style="color: #999; font-size: 12px; margin-bottom: 15px;">
+              Due: ${assignment.due_date ? formatDate(assignment.due_date) : 'No deadline'}
+            </p>
+            <button class="btn btn-primary btn-sm" onclick="submitAssignment(${assignment.id})">Submit</button>
+          </div>
+        `).join('');
+      } catch (error) {
+        document.getElementById('assignments-container').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: red;">Error loading assignments</p>';
+      }
+    }
+
+    async function loadMockTests() {
+      const courseId = document.getElementById('course-select-tests').value;
+      if (!courseId) {
+        document.getElementById('mock-tests-container').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">Select a course to view mock tests</p>';
+        return;
+      }
+
+      try {
+        const tests = await Courses.getMockTests(courseId);
+        const container = document.getElementById('mock-tests-container');
+
+        if (tests.length === 0) {
+          container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">No mock tests available</p>';
+          return;
+        }
+
+        container.innerHTML = tests.map(test => `
+          <div class="dashboard-card">
+            <h3>${test.title}</h3>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">${test.description || 'Practice test'}</p>
+            <div style="color: #999; font-size: 13px; margin-bottom: 15px;">
+              <p>Duration: ${test.duration_minutes} minutes</p>
+              <p>Total Marks: ${test.total_marks}</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="startTest(${test.id})">Start Test</button>
+          </div>
+        `).join('');
+      } catch (error) {
+        document.getElementById('mock-tests-container').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: red;">Error loading tests</p>';
+      }
+    }
+
+    function submitAssignment(assignmentId) {
+      alert('Assignment submission modal would open here');
+    }
+
+    function startTest(testId) {
+      alert('Mock test would start here');
+    }
+
+    function showSection(section) {
+      document.querySelectorAll('[id^="section-"]').forEach(el => el.style.display = 'none');
+      document.getElementById(`section-${section}`).style.display = 'block';
+
+      document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function logout() {
+      Auth.logout().then(() => {
+        redirectTo('/');
+      });
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>

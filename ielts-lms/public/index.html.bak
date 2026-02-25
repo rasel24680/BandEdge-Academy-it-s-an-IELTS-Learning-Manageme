@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Master - Learn English, Achieve Success</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <div class="logo">🎓 IELTS Master</div>
+      <ul id="nav-menu">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li id="auth-links">
+          <a href="/auth/login" class="btn btn-primary">Login</a>
+          <a href="/auth/signup" class="btn btn-secondary">Sign Up</a>
+        </li>
+        <li id="user-info" style="display: none;">
+          <a href="#" id="user-name">User</a>
+          <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+          <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Master the IELTS Exam</h1>
+      <p>Achieve your dreams with comprehensive IELTS training and expert guidance</p>
+      <div class="hero-buttons">
+        <a href="/courses" class="btn btn-primary">Explore Courses</a>
+        <a href="#modules" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IELTS Modules Overview -->
+  <section class="section" id="modules">
+    <div class="container">
+      <h2 class="section-title">IELTS Modules</h2>
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="module-icon">📖</div>
+          <h3>Reading</h3>
+          <p>Develop comprehensive reading strategies and improve your speed and accuracy with authentic IELTS texts.</p>
+        </div>
+        <div class="module-card">
+          <div class="module-icon">✍️</div>
+          <h3>Writing</h3>
+          <p>Master both task types with expert feedback and learn to structure essays and reports effectively.</p>
+        </div>
+        <div class="module-card">
+          <div class="module-icon">👂</div>
+          <h3>Listening</h3>
+          <p>Enhance your listening skills with real exam recordings and interactive practice sessions.</p>
+        </div>
+        <div class="module-card">
+          <div class="module-icon">🗣️</div>
+          <h3>Speaking</h3>
+          <p>Gain confidence in speaking with one-on-one feedback sessions and interactive conversation practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="grid-3">
+        <div class="card-glass">
+          <h3>✨ Expert Instructors</h3>
+          <p>Learn from experienced IELTS trainers with proven track records of success.</p>
+        </div>
+        <div class="card-glass">
+          <h3>📚 Comprehensive Materials</h3>
+          <p>Access extensive study materials including practice tests, sample answers, and tips.</p>
+        </div>
+        <div class="card-glass">
+          <h3>🎯 Strategic Approach</h3>
+          <p>Proven strategies and techniques to maximize your score on the exam day.</p>
+        </div>
+        <div class="card-glass">
+          <h3>📊 Progress Tracking</h3>
+          <p>Monitor your progress with detailed analytics and personalized recommendations.</p>
+        </div>
+        <div class="card-glass">
+          <h3>🏆 Mock Tests</h3>
+          <p>Practice with realistic mock tests that simulate the actual IELTS exam experience.</p>
+        </div>
+        <div class="card-glass">
+          <h3>🤝 Community Support</h3>
+          <p>Join a community of learners and get support from fellow students and instructors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <div class="pricing-price">$0</div>
+          <p style="margin-bottom: 20px;">Start your journey</p>
+          <ul>
+            <li>Free introduction course</li>
+            <li>Basic learning materials</li>
+            <li>Community access</li>
+            <li>Mobile app access</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="redirectTo('/courses')">Get Started</button>
+        </div>
+        <div class="pricing-card popular">
+          <div class="pricing-badge">POPULAR</div>
+          <h3>Professional</h3>
+          <div class="pricing-price">$99</div>
+          <p style="margin-bottom: 20px;">Best for serious learners</p>
+          <ul>
+            <li>All Basic features</li>
+            <li>Full course access</li>
+            <li>Mock tests (monthly)</li>
+            <li>Expert feedback</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="redirectTo('/auth/signup')">Start Now</button>
+        </div>
+        <div class="pricing-card">
+          <h3>Premium</h3>
+          <div class="pricing-price">$199</div>
+          <p style="margin-bottom: 20px;">Complete package</p>
+          <ul>
+            <li>All Professional features</li>
+            <li>Unlimited mock tests</li>
+            <li>1-on-1 coaching sessions</li>
+            <li>Customized study plan</li>
+            <li>24/7 support</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="redirectTo('/auth/signup')">Get Premium</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Student Success Stories</h2>
+      <div class="grid-3">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"This course helped me improve my band score from 5.5 to 8.0. The instructors are excellent and the materials are comprehensive!"</p>
+          <div class="author">Sarah Ahmed</div>
+          <div class="author-title">IELTS Score: 8.0</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The mock tests were incredibly realistic and helped me understand my weak areas. Highly recommended!"</p>
+          <div class="author">James Wilson</div>
+          <div class="author-title">IELTS Score: 7.5</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The strategic approach taught here is exactly what I needed. Got my target score in just 3 months!"</p>
+          <div class="author">Maria Garcia</div>
+          <div class="author-title">IELTS Score: 7.8</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%); color: white;">
+    <div class="container" style="text-align: center;">
+      <h2 class="section-title" style="color: white;">Ready to Start Your IELTS Journey?</h2>
+      <p style="font-size: 18px; margin-bottom: 30px; color: var(--secondary-white);">Join thousands of students who have achieved their target IELTS scores</p>
+      <a href="/auth/signup" class="btn btn-primary btn-block" style="max-width: 300px; margin: 0 auto;">Sign Up Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About IELTS Master</h4>
+        <p>We are dedicated to helping students achieve their IELTS goals with comprehensive training and expert guidance.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/courses">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Get Help</h4>
+        <ul>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 IELTS Master. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    // Check if user is logged in
+    async function initPage() {
+      try {
+        const user = await checkAuth();
+        if (user) {
+          document.getElementById('auth-links').style.display = 'none';
+          document.getElementById('user-info').style.display = 'flex';
+          document.getElementById('user-name').textContent = user.name;
+        }
+      } catch (error) {
+        console.log('User not logged in');
+      }
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await Auth.logout();
+        redirectTo('/');
+      } catch (error) {
+        showAlert('Logout failed', 'error');
+      }
+    });
+
+    initPage();
+  </script>
+</body>
+</html>

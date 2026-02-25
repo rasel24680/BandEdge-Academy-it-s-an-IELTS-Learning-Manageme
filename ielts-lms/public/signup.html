@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - BandEdge Academy</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><img src="/images/logo.png" alt="BandEdge Academy" style="height: 36px; vertical-align: middle; margin-right: 8px;">BandEdge Academy</div>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="auth-container">
+    <div class="auth-form" style="max-width: 500px;">
+      <h2>Create Your Account</h2>
+      <p class="subtitle">Join our community and start learning IELTS</p>
+
+      <div class="alert-container" id="alert-container"></div>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Create a strong password">
+          <div class="help-text">Password must be at least 8 characters long</div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Re-enter your password">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 25px;">
+          <label style="display: flex; align-items: center; font-weight: normal;">
+            <input type="checkbox" id="terms" name="terms" required style="width: auto; margin-right: 8px;">
+            I agree to the Terms and Conditions
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+
+      <p>Already have an account? <a href="/auth/login">Login here</a></p>
+
+      <div style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 3px solid #3b82f6; font-size: 13px; color: #666;">
+        <strong style="color: var(--primary-blue);">Signing up as:</strong><br>
+        Student Account - You will be able to enroll in courses, access materials, and submit assignments.
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+
+      if (!terms) {
+        showAlert('Please agree to the terms and conditions', 'error');
+        return;
+      }
+
+      if (password.length < 8) {
+        showAlert('Password must be at least 8 characters long', 'error');
+        return;
+      }
+
+      try {
+        const result = await Auth.signup(name, email, password, confirmPassword);
+        showAlert('Signup successful! Redirecting to login...', 'success');
+        setTimeout(() => {
+          redirectTo('/auth/login');
+        }, 1500);
+      } catch (error) {
+        showAlert(error.message || 'Signup failed', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

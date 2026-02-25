@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - BandEdge Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .page-header {
+      background-image: url('/images/course_banner.jpg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      width: 100%;
+      height: 450px;
+    }
+    .page-header h1 { display: none; }
+    .page-header p { display: none; }
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(30, 64, 175, 0.2);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-family: var(--font);
+      backdrop-filter: blur(10px);
+    }
+    .filter-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.2);
+      transform: translateY(-2px);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.3);
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .course-item {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+      position: relative;
+    }
+    
+    .course-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.05) 0%, rgba(255, 87, 34, 0.02) 100%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .course-item:hover {
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 48px rgba(31, 38, 135, 0.18);
+      transform: translateY(-8px);
+      border-color: rgba(30, 64, 175, 0.2);
+    }
+    
+    .course-item:hover::before {
+      opacity: 1;
+    }
+    
+    .course-item-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 28px 24px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .course-item-header::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .course-item-header h3 {
+      color: var(--white);
+      font-size: 18px;
+      margin: 0;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .course-item-body {
+      padding: 28px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .course-module-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--accent-light), rgba(255, 152, 0, 0.1));
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 152, 0, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .course-item:hover .course-module-badge {
+      background: linear-gradient(135deg, var(--accent-light), rgba(255, 152, 0, 0.2));
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+    
+    .course-item-body p {
+      color: var(--text-light);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .course-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      margin-bottom: 8px;
+    }
+    .course-meta-row span {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .course-price-tag {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .course-price-tag.free {
+      color: var(--success);
+    }
+    .course-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .loading-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .loading-state .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(30, 64, 175, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state p { color: var(--text-muted); font-size: 15px; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(30, 64, 175, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    
+    @media (max-width: 768px) {
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+      .course-item {
+        margin-bottom: 12px;
+      }
+      .filter-bar {
+        gap: 8px;
+      }
+      .filter-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><img src="/images/logo.png" alt="BandEdge Academy" style="height: 36px; vertical-align: middle; margin-right: 8px;">BandEdge Academy</div>
+      <ul id="nav-menu">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/courses" class="active">Courses</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li id="auth-links">
+          <a href="/auth/login" class="btn btn-primary" style="margin-left: 8px;">Login</a>
+        </li>
+        <li id="user-info" style="display: none;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-left: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(30, 64, 175, 0.06); border-radius: 50px;">
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;" id="user-avatar">U</div>
+              <span id="user-name" style="font-weight: 600; font-size: 13px; color: var(--text); white-space: nowrap;">User</span>
+            </div>
+            <a href="/dashboard" class="btn btn-primary btn-sm" style="padding: 7px 16px; font-size: 12px; border-radius: 50px;">Dashboard</a>
+            <button id="logout-btn" class="btn btn-sm" style="padding: 7px 14px; font-size: 12px; border-radius: 50px; background: none; border: 1px solid var(--border); color: var(--text-light); cursor: pointer;">Logout</button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-header"></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCourses('all', this)">All Courses</button>
+        <button class="filter-btn" onclick="filterCourses('Reading', this)">📖 Reading</button>
+        <button class="filter-btn" onclick="filterCourses('Writing', this)">✏️ Writing</button>
+        <button class="filter-btn" onclick="filterCourses('Listening', this)">🎧 Listening</button>
+        <button class="filter-btn" onclick="filterCourses('Speaking', this)">🗣️ Speaking</button>
+      </div>
+
+      <div id="courses-container" class="course-grid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading courses...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4><img src="/images/logo.png" alt="BandEdge Academy" style="height: 28px; vertical-align: middle; margin-right: 6px;">BandEdge Academy</h4>
+        <p>Dedicated to helping students achieve their IELTS goals with comprehensive training and expert guidance.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/home">Home</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BandEdge Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Alert Container -->
+  <div id="alert-container" class="alert-container" style="position: fixed; top: 80px; right: 20px; z-index: 1000;"></div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    let allCourses = [];
+
+    async function loadCourses() {
+      try {
+        const courses = await Courses.getAll();
+        allCourses = courses;
+        
+        // Check if a module filter was passed via URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const moduleParam = urlParams.get('module');
+        
+        if (moduleParam) {
+          // Filter by module and update UI
+          filterCourses(moduleParam, document.querySelector(`[onclick="filterCourses('${moduleParam}', this)"]`));
+        } else {
+          // Display all courses
+          displayCourses(allCourses);
+        }
+      } catch (error) {
+        console.error('Error loading courses:', error);
+        document.getElementById('courses-container').innerHTML = '<div class="empty-state">Unable to load courses. Please try again later.</div>';
+      }
+    }
+
+    function filterCourses(module, btn) {
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (module === 'all') {
+        displayCourses(allCourses);
+      } else {
+        const filtered = allCourses.filter(course => course.module === module);
+        displayCourses(filtered);
+      }
+    }
+
+    function displayCourses(courses) {
+      const container = document.getElementById('courses-container');
+      
+      if (courses.length === 0) {
+        container.innerHTML = '<div class="empty-state">No courses found in this category.</div>';
+        return;
+      }
+
+      container.innerHTML = courses.map(course => `
+        <div class="course-item">
+          <div class="course-item-header">
+            <h3>${course.title}</h3>
+          </div>
+          <div class="course-item-body">
+            <span class="course-module-badge">${course.module}</span>
+            <p>${course.description ? course.description.substring(0, 120) + '...' : 'No description available.'}</p>
+            <div class="course-meta-row">
+              <span>📚 ${course.duration_weeks || 4} weeks</span>
+              <span>📊 ${course.level}</span>
+            </div>
+            <div class="course-price-tag ${course.price > 0 ? '' : 'free'}">
+              ${course.price > 0 ? '$' + course.price : 'FREE'}
+            </div>
+            <div class="course-actions">
+              <button class="btn btn-secondary btn-sm" onclick="viewCourse(${course.id})">View Details</button>
+              <button class="btn btn-primary btn-sm" onclick="enrollCourse(${course.id})">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewCourse(courseId) {
+      window.location.href = `/course-details.html?id=${courseId}`;
+    }
+
+    async function enrollCourse(courseId) {
+      try {
+        const user = await checkAuth();
+        if (!user) {
+          redirectTo('/auth/login');
+          return;
+        }
+        if (user.role !== 'student') {
+          showAlert('Only students can enroll in courses', 'error');
+          return;
+        }
+        await Student.enrollCourse(courseId);
+        showAlert('Successfully enrolled in course!', 'success');
+      } catch (error) {
+        showAlert(error.message || 'Enrollment failed', 'error');
+      }
+    }
+
+    async function initPage() {
+      try {
+        const user = await checkAuth();
+        if (user) {
+          document.getElementById('auth-links').style.display = 'none';
+          document.getElementById('user-info').style.display = 'flex';
+          document.getElementById('user-name').textContent = user.name;
+          document.getElementById('user-avatar').textContent = user.name.charAt(0).toUpperCase();
+        }
+      } catch (error) {
+        console.log('User not logged in');
+      }
+    }
+
+    document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await Auth.logout();
+        redirectTo('/');
+      } catch (error) {
+        showAlert('Logout failed', 'error');
+      }
+    });
+
+    loadCourses();
+    initPage();
+  </script>
+</body>
+</html>

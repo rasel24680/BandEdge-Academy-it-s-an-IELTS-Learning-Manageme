@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - BandEdge Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-darker) 100%);
+      padding: 60px 40px;
+      text-align: center;
+      color: var(--white);
+    }
+    .page-header h1 { color: var(--white); font-size: 40px; margin-bottom: 12px; }
+    .page-header p { opacity: 0.85; font-size: 17px; max-width: 600px; margin: 0 auto; }
+    .mission-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      color: var(--white);
+    }
+    .mission-card h3 { color: var(--accent); margin-bottom: 12px; font-size: 20px; }
+    .mission-card p { color: rgba(255,255,255,0.85); line-height: 1.7; }
+    .team-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .team-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 16px;
+    }
+    .team-card h3 { font-size: 17px; margin-bottom: 4px; color: var(--text); }
+    .team-card .role { color: var(--primary); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .team-card .exp { color: var(--text-muted); font-size: 13px; }
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-darker) 100%);
+      border-radius: var(--radius-xl);
+      padding: 56px;
+      text-align: center;
+      color: var(--white);
+    }
+    .cta-banner h2 { color: var(--white); margin-bottom: 14px; font-size: 30px; }
+    .cta-banner p { opacity: 0.85; margin-bottom: 28px; font-size: 17px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><img src="/images/logo.png" alt="BandEdge Academy" style="height: 36px; vertical-align: middle; margin-right: 8px;">BandEdge Academy</div>
+      <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about" class="active">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>About BandEdge Academy</h1>
+    <p>Empowering students worldwide to achieve their IELTS goals through quality education and expert mentorship.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="gap: 32px; align-items: start;">
+        <div>
+          <h2 style="font-size: 30px; margin-bottom: 16px; color: var(--text);">Our Mission</h2>
+          <p style="font-size: 16px; line-height: 1.8; color: var(--text-light); margin-bottom: 20px;">
+            At BandEdge Academy, our mission is to empower non-native English speakers to achieve their language goals through comprehensive, accessible, and personalized IELTS training.
+          </p>
+          <p style="font-size: 16px; line-height: 1.8; color: var(--text-light);">
+            We believe that every student has the potential to excel, and we're committed to providing the tools, resources, and guidance needed to reach their target scores.
+          </p>
+        </div>
+        <div class="mission-card">
+          <h3>✨ Our Vision</h3>
+          <p>To become the most trusted and effective IELTS learning platform, helping students worldwide achieve their academic and professional dreams through quality education and expert mentorship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us?</h2>
+      <p class="section-subtitle">We combine expert knowledge with modern teaching methods to deliver results.</p>
+      <div class="grid-3">
+        <div class="card-glass">
+          <h3>🎓 Expert Instructors</h3>
+          <p>Our team comprises experienced IELTS trainers with years of teaching experience and proven track records.</p>
+        </div>
+        <div class="card-glass">
+          <h3>📚 Comprehensive Materials</h3>
+          <p>Access extensive study materials including practice tests, sample answers, and writing guides based on real exams.</p>
+        </div>
+        <div class="card-glass">
+          <h3>🎯 Personalized Learning</h3>
+          <p>Customized study plans tailored to your specific needs, strengths, and weaknesses for maximum results.</p>
+        </div>
+        <div class="card-glass">
+          <h3>📊 Progress Tracking</h3>
+          <p>Monitor your improvement with detailed analytics, performance reports, and expert instructor feedback.</p>
+        </div>
+        <div class="card-glass">
+          <h3>🏆 Proven Results</h3>
+          <p>Our students achieve an average score improvement of 1.5 bands within 3 months of training.</p>
+        </div>
+        <div class="card-glass">
+          <h3>🤝 Community Support</h3>
+          <p>Join a vibrant community of learners, get support from peers, share experiences, and grow together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Team</h2>
+      <p class="section-subtitle">Meet the experts behind BandEdge Academy's proven success methodology.</p>
+      <div class="grid-4">
+        <div class="team-card">
+          <div class="team-avatar">👨‍🏫</div>
+          <h3>Dr. Ahmed Khan</h3>
+          <div class="role">Director & IELTS Specialist</div>
+          <div class="exp">15+ years in IELTS training</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🏫</div>
+          <h3>Sarah Williams</h3>
+          <div class="role">Writing Specialist</div>
+          <div class="exp">Expert in Task 1 & 2</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍🏫</div>
+          <h3>Michael Chen</h3>
+          <div class="role">Speaking Coach</div>
+          <div class="exp">IELTS Speaking Examiner</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🏫</div>
+          <h3>Emily Rodriguez</h3>
+          <div class="role">Listening & Reading Expert</div>
+          <div class="exp">Comprehension strategies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Join Thousands of Successful Students</h2>
+        <p>Start your IELTS journey today and achieve your dreams.</p>
+        <a href="/auth/signup" class="btn btn-accent" style="padding: 14px 32px; font-size: 16px;">Get Started Today</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4><img src="/images/logo.png" alt="BandEdge Academy" style="height: 28px; vertical-align: middle; margin-right: 6px;">BandEdge Academy</h4>
+        <p>Dedicated to helping students achieve their IELTS goals with comprehensive training and expert guidance.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/home">Home</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BandEdge Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+</body>
+</html>

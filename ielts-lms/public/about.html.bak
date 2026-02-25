@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - IELTS Master</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">🎓 IELTS Master</div>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about" class="active">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section" style="padding-top: 60px;">
+    <div class="container">
+      <h1 class="section-title">About IELTS Master</h1>
+
+      <div class="grid-2" style="margin: 50px 0;">
+        <div>
+          <h2 style="color: var(--primary-blue); margin-bottom: 20px; font-size: 32px;">Our Mission</h2>
+          <p style="font-size: 16px; line-height: 1.8; color: #555;">
+            At IELTS Master, our mission is to empower non-native English speakers to achieve their language goals through comprehensive, accessible, and personalized IELTS training. We believe that every student has the potential to excel, and we're committed to providing the tools, resources, and guidance needed to reach their target scores.
+          </p>
+        </div>
+
+        <div class="card-glass" style="background: rgba(30, 58, 138, 0.3); border: 1px solid rgba(251, 191, 36, 0.3);">
+          <h3 style="color: var(--accent-gold); margin-bottom: 15px;">✨ Our Vision</h3>
+          <p style="color: #333;">
+            To become the most trusted and effective IELTS learning platform, helping students worldwide achieve their academic and professional dreams through quality education and expert mentorship.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Why Choose Us?</h2>
+      <div class="grid-3">
+        <div class="card-glass" style="background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <h3 style="color: var(--primary-blue);">🎓 Expert Instructors</h3>
+          <p style="color: #555;">
+            Our team comprises experienced IELTS trainers with years of teaching experience and proven track records of helping students achieve high scores.
+          </p>
+        </div>
+
+        <div class="card-glass" style="background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <h3 style="color: var(--primary-blue);">📚 Comprehensive Materials</h3>
+          <p style="color: #555;">
+            Access to extensive study materials including practice tests, sample answers, writing guides, and listening exercises based on real IELTS exams.
+          </p>
+        </div>
+
+        <div class="card-glass" style="background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <h3 style="color: var(--primary-blue);">🎯 Personalized Learning</h3>
+          <p style="color: #555;">
+            Customized study plans tailored to your specific needs, strengths, and weaknesses to maximize your learning outcomes.
+          </p>
+        </div>
+
+        <div class="card-glass" style="background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <h3 style="color: var(--primary-blue);">📊 Progress Tracking</h3>
+          <p style="color: #555;">
+            Monitor your improvement with detailed analytics, performance reports, and feedback from expert instructors.
+          </p>
+        </div>
+
+        <div class="card-glass" style="background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <h3 style="color: var(--primary-blue);">🏆 Proven Results</h3>
+          <p style="color: #555;">
+            Our students achieve an average score improvement of 1.5 bands within 3 months of consistent practice and training.
+          </p>
+        </div>
+
+        <div class="card-glass" style="background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <h3 style="color: var(--primary-blue);">🤝 Community Support</h3>
+          <p style="color: #555;">
+            Join a vibrant community of learners, get support from peers, share experiences, and grow together.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 80px;">Our Team</h2>
+      <div class="grid-4">
+        <div class="card-glass" style="text-align: center; background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <div style="font-size: 48px; margin-bottom: 10px;">👨‍🏫</div>
+          <h3 style="color: var(--primary-blue);">Dr. Ahmed Khan</h3>
+          <p style="color: #555;">Director & IELTS Specialist</p>
+          <p style="color: #888; font-size: 13px;">15+ years in IELTS training</p>
+        </div>
+
+        <div class="card-glass" style="text-align: center; background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <div style="font-size: 48px; margin-bottom: 10px;">👩‍🏫</div>
+          <h3 style="color: var(--primary-blue);">Sarah Williams</h3>
+          <p style="color: #555;">Writing Specialist</p>
+          <p style="color: #888; font-size: 13px;">Expert in IELTS Writing Task 1 & 2</p>
+        </div>
+
+        <div class="card-glass" style="text-align: center; background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <div style="font-size: 48px; margin-bottom: 10px;">👨‍🏫</div>
+          <h3 style="color: var(--primary-blue);">Michael Chen</h3>
+          <p style="color: #555;">Speaking Coach</p>
+          <p style="color: #888; font-size: 13px;">IELTS Speaking Examiner</p>
+        </div>
+
+        <div class="card-glass" style="text-align: center; background: rgba(248, 250, 252, 0.9); border: 1px solid rgba(30, 58, 138, 0.2);">
+          <div style="font-size: 48px; margin-bottom: 10px;">👩‍🏫</div>
+          <h3 style="color: var(--primary-blue);">Emily Rodriguez</h3>
+          <p style="color: #555;">Listening & Reading Expert</p>
+          <p style="color: #888; font-size: 13px;">Specialist in comprehension strategies</p>
+        </div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%); border-radius: 15px; padding: 50px; margin-top: 80px; text-align: center; color: white;">
+        <h2 style="color: white; margin-bottom: 20px;">Join Thousands of Successful Students</h2>
+        <p style="font-size: 18px; margin-bottom: 30px;">Start your IELTS journey today and achieve your dreams</p>
+        <a href="/auth/signup" class="btn btn-primary">Get Started Today</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About IELTS Master</h4>
+        <p>We are dedicated to helping students achieve their IELTS goals with comprehensive training and expert guidance.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 IELTS Master. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+</body>
+</html>

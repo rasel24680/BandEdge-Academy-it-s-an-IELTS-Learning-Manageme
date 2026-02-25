@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BandEdge Academy - Learn English, Achieve Success</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: -40px;
+      position: relative;
+      z-index: 4;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: var(--shadow-md);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 32px 20px;
+      border-right: 1px solid var(--border-light);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .number {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .stat-item .label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-darker) 100%);
+      border-radius: var(--radius-xl);
+      padding: 60px;
+      text-align: center;
+      color: var(--white);
+      margin: 0 auto;
+      max-width: 900px;
+    }
+    .cta-section h2 { color: var(--white); margin-bottom: 16px; font-size: 32px; }
+    .cta-section p { opacity: 0.85; margin-bottom: 28px; font-size: 17px; }
+    #nav-auth .btn-primary {
+      padding: 8px 20px;
+      font-size: 13px;
+    }
+    #nav-auth .btn-secondary {
+      padding: 8px 20px;
+      font-size: 13px;
+    }
+
+    /* Hero text animation */
+    .hero-content h1 {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: heroFadeUp 1s ease forwards;
+    }
+    .hero-content p {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroFadeUp 1s ease 0.4s forwards;
+    }
+    .hero-buttons {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroFadeUp 0.8s ease 0.8s forwards;
+    }
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger children */
+    .stagger-children > * {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .stagger-children.visible > *:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(6) { transition-delay: 0.6s; opacity: 1; transform: translateY(0); }
+
+    /* Stats bar animation */
+    .stats-bar.animate-in {
+      animation: statsSlideUp 0.8s ease forwards;
+    }
+    @keyframes statsSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><img src="/images/logo.png" alt="BandEdge Academy" style="height: 36px; vertical-align: middle; margin-right: 8px;">BandEdge Academy</div>
+      <ul id="nav-menu">
+        <li><a href="/home" class="active">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li id="auth-links">
+          <div id="nav-auth" style="display: flex; gap: 8px; margin-left: 16px;">
+            <a href="/auth/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/auth/signup" class="btn btn-primary btn-sm">Get Started</a>
+          </div>
+        </li>
+        <li id="user-info" style="display: none;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-left: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(30, 64, 175, 0.06); border-radius: 50px;">
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;" id="user-avatar">U</div>
+              <span id="user-name" style="font-weight: 600; font-size: 13px; color: var(--text); white-space: nowrap;">User</span>
+            </div>
+            <a href="/dashboard" class="btn btn-primary btn-sm" style="padding: 7px 16px; font-size: 12px; border-radius: 50px;">Dashboard</a>
+            <button id="logout-btn" class="btn btn-sm" style="padding: 7px 14px; font-size: 12px; border-radius: 50px; background: none; border: 1px solid var(--border); color: var(--text-light); cursor: pointer;">Logout</button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <!-- Background Slider -->
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image: url('/images/banner1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('/images/banner2.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('/images/banner3.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('/images/banner4.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('/images/banner5.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>Master the IELTS Exam<br>With Confidence</h1>
+      <p>Expert-led preparation with proven strategies, comprehensive practice tests, and personalized feedback to achieve your target score.</p>
+      <div class="hero-buttons">
+        <a href="/courses" class="btn btn-accent" style="padding: 14px 32px; font-size: 16px;">Explore Courses</a>
+        <a href="#modules" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Slide Indicators -->
+    <div class="hero-indicators">
+      <button class="hero-indicator active" data-slide="0"></button>
+      <button class="hero-indicator" data-slide="1"></button>
+      <button class="hero-indicator" data-slide="2"></button>
+      <button class="hero-indicator" data-slide="3"></button>
+      <button class="hero-indicator" data-slide="4"></button>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div style="padding: 0 40px;">
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-item">
+        <div class="number" data-target="5000" data-suffix="+" data-comma="true">5,000+</div>
+        <div class="label">Students Enrolled</div>
+      </div>
+      <div class="stat-item">
+        <div class="number" data-target="95" data-suffix="%">95%</div>
+        <div class="label">Success Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="number" data-target="7.5" data-suffix="+" data-decimal="true">7.5+</div>
+        <div class="label">Avg. Band Score</div>
+      </div>
+      <div class="stat-item">
+        <div class="number" data-target="50" data-suffix="+">50+</div>
+        <div class="label">Expert Instructors</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IELTS Modules -->
+  <section class="section reveal" id="modules">
+    <div class="container">
+      <h2 class="section-title">IELTS Modules</h2>
+      <p class="section-subtitle">Master all four components of the IELTS exam with our targeted training modules.</p>
+      <div class="modules-grid stagger-children">
+        <div class="module-card" onclick="goToModuleCourses('Reading')" style="cursor: pointer;">
+          <div class="module-icon">📖</div>
+          <h3>Reading</h3>
+          <p>Develop reading strategies and improve speed and accuracy with authentic IELTS texts and passages.</p>
+        </div>
+        <div class="module-card" onclick="goToModuleCourses('Writing')" style="cursor: pointer;">
+          <div class="module-icon">✍️</div>
+          <h3>Writing</h3>
+          <p>Master both task types with expert feedback. Learn to structure essays and reports effectively.</p>
+        </div>
+        <div class="module-card" onclick="goToModuleCourses('Listening')" style="cursor: pointer;">
+          <div class="module-icon">👂</div>
+          <h3>Listening</h3>
+          <p>Enhance listening skills with real exam recordings and interactive practice sessions.</p>
+        </div>
+        <div class="module-card" onclick="goToModuleCourses('Speaking')" style="cursor: pointer;">
+          <div class="module-icon">🗣️</div>
+          <h3>Speaking</h3>
+          <p>Build confidence with one-on-one feedback sessions and interactive conversation practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Why Choose BandEdge Academy</h2>
+      <p class="section-subtitle">Comprehensive, proven platform to achieve your target IELTS score with expert guidance and comprehensive resources.</p>
+      <div class="benefits-grid stagger-children">
+        <div class="benefit-card">
+          <div class="benefit-icon">✨</div>
+          <h3>Expert Instructors</h3>
+          <p class="benefit-main">Learn from experienced IELTS trainers with proven track records of student success.</p>
+          <ul class="benefit-list">
+            <li>50+ certified IELTS trainers</li>
+            <li>Average 10+ years experience</li>
+            <li>Personal one-on-one sessions</li>
+            <li>Customized learning paths</li>
+          </ul>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📚</div>
+          <h3>Comprehensive Materials</h3>
+          <p class="benefit-main">Access extensive study materials including practice tests, sample answers, and proven tips.</p>
+          <ul class="benefit-list">
+            <li>500+ practice questions</li>
+            <li>100+ sample answers</li>
+            <li>Video lessons (50+ hours)</li>
+            <li>Updated exam materials</li>
+          </ul>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🎯</div>
+          <h3>Strategic Approach</h3>
+          <p class="benefit-main">Proven strategies and techniques to maximize your score on exam day.</p>
+          <ul class="benefit-list">
+            <li>Time management strategies</li>
+            <li>Score boosting techniques</li>
+            <li>Section-wise expert tips</li>
+            <li>Exam psychology coaching</li>
+          </ul>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📊</div>
+          <h3>Progress Tracking</h3>
+          <p class="benefit-main">Monitor your progress with detailed analytics and personalized recommendations.</p>
+          <ul class="benefit-list">
+            <li>Real-time performance metrics</li>
+            <li>Weakness identification</li>
+            <li>AI-powered recommendations</li>
+            <li>Weekly progress reports</li>
+          </ul>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🏆</div>
+          <h3>Mock Tests</h3>
+          <p class="benefit-main">Practice with realistic mock tests that simulate the actual IELTS exam experience.</p>
+          <ul class="benefit-list">
+            <li>40+ full-length mock tests</li>
+            <li>Section-wise practice tests</li>
+            <li>Timed practice sessions</li>
+            <li>Detailed answer explanations</li>
+          </ul>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🤝</div>
+          <h3>Community Support</h3>
+          <p class="benefit-main">Join a community of learners and get support from fellow students and instructors.</p>
+          <ul class="benefit-list">
+            <li>Active discussion forums</li>
+            <li>Peer learning groups</li>
+            <li>24/7 student support</li>
+            <li>Success stories & tips</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Simple Pricing</h2>
+      <p class="section-subtitle">Choose the plan that works best for your learning goals.</p>
+      <div class="pricing-grid stagger-children">
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <div class="pricing-price">$0</div>
+          <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 14px;">Start your journey</p>
+          <ul>
+            <li>Free introduction course</li>
+            <li>Basic learning materials</li>
+            <li>Community access</li>
+            <li>Mobile app access</li>
+          </ul>
+          <button class="btn btn-secondary btn-block" onclick="redirectTo('/courses')">Get Started</button>
+        </div>
+        <div class="pricing-card popular">
+          <div class="pricing-badge">POPULAR</div>
+          <h3>Professional</h3>
+          <div class="pricing-price">$99</div>
+          <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 14px;">Best for serious learners</p>
+          <ul>
+            <li>All Basic features</li>
+            <li>Full course access</li>
+            <li>Monthly mock tests</li>
+            <li>Expert feedback</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="redirectTo('/auth/signup')">Start Now</button>
+        </div>
+        <div class="pricing-card">
+          <h3>Premium</h3>
+          <div class="pricing-price">$199</div>
+          <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 14px;">Complete package</p>
+          <ul>
+            <li>All Professional features</li>
+            <li>Unlimited mock tests</li>
+            <li>1-on-1 coaching sessions</li>
+            <li>Customized study plan</li>
+            <li>24/7 support</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="redirectTo('/auth/signup')">Get Premium</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section reveal">
+    <div class="container">
+      <h2 class="section-title">Student Success Stories</h2>
+      <p class="section-subtitle">See what our students have to say about their IELTS journey with us.</p>
+      <div class="grid-3 stagger-children">
+        <div class="testimonial-card">
+          <img src="images/testimonials/user1.jpg" alt="Sarah Ahmed" class="user-avatar">
+          <div class="stars">★★★★★</div>
+          <p>"This course helped me improve my band score from 5.5 to 8.0. The instructors are excellent and the materials are comprehensive!"</p>
+          <div class="author">Sarah Ahmed</div>
+          <div class="author-title">IELTS Score: 8.0</div>
+        </div>
+        <div class="testimonial-card">
+          <img src="images/testimonials/user2.jpg" alt="James Wilson" class="user-avatar">
+          <div class="stars">★★★★★</div>
+          <p>"The mock tests were incredibly realistic and helped me understand my weak areas. Highly recommended!"</p>
+          <div class="author">James Wilson</div>
+          <div class="author-title">IELTS Score: 7.5</div>
+        </div>
+        <div class="testimonial-card">
+          <img src="images/testimonials/user3.jpg" alt="Maria Garcia" class="user-avatar">
+          <div class="stars">★★★★★</div>
+          <p>"Got my target score in just 3 months! The strategic approach taught here is exactly what I needed."</p>
+          <div class="author">Maria Garcia</div>
+          <div class="author-title">IELTS Score: 7.8</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section reveal-scale">
+    <div class="container">
+      <div class="cta-section">
+        <h2>Ready to Start Your IELTS Journey?</h2>
+        <p>Join thousands of students who have achieved their target IELTS scores.</p>
+        <a href="/auth/signup" class="btn btn-accent" style="padding: 14px 36px; font-size: 16px;">Sign Up Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4><img src="/images/logo.png" alt="BandEdge Academy" style="height: 28px; vertical-align: middle; margin-right: 6px;">BandEdge Academy</h4>
+        <p>We are dedicated to helping students achieve their IELTS goals with comprehensive training and expert guidance.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="/contact">Help Center</a></li>
+          <li><a href="/contact">FAQ</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BandEdge Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    async function initPage() {
+      try {
+        const user = await checkAuth();
+        if (user) {
+          document.getElementById('auth-links').style.display = 'none';
+          document.getElementById('user-info').style.display = 'flex';
+          document.getElementById('user-name').textContent = user.name;
+          document.getElementById('user-avatar').textContent = user.name.charAt(0).toUpperCase();
+        }
+      } catch (error) {}
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await Auth.logout();
+        redirectTo('/');
+      } catch (error) {
+        showAlert('Logout failed', 'error');
+      }
+    });
+
+    initPage();
+
+    // ===== Scroll to top on page load =====
+    window.addEventListener('load', () => {
+      window.scrollTo(0, 0);
+    });
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    // ===== Counter Animation =====
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const isDecimal = el.dataset.decimal === 'true';
+      const useComma = el.dataset.comma === 'true';
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
+      }
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeOutQuart(progress);
+        let current = easedProgress * target;
+
+        if (isDecimal) {
+          current = current.toFixed(1);
+        } else {
+          current = Math.floor(current);
+          if (useComma) {
+            current = current.toLocaleString();
+          }
+        }
+
+        el.textContent = current + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    // ===== Scroll Reveal + Counter Trigger =====
+    let countersStarted = false;
+    const statsBar = document.getElementById('stats-bar');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Trigger counters when stats bar appears
+          if (entry.target === statsBar && !countersStarted) {
+            countersStarted = true;
+            entry.target.classList.add('animate-in');
+            document.querySelectorAll('.number[data-target]').forEach(el => {
+              el.textContent = '0';
+              animateCounter(el);
+            });
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    // Observe all reveal elements
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Observe stats bar
+    if (statsBar) observer.observe(statsBar);
+
+    // ===== Hero Image Slider =====
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.hero-indicator');
+    let currentSlide = 0;
+    let slideInterval;
+    const SLIDE_DURATION = 3000; // 3 seconds per slide
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      indicators[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      indicators[currentSlide].classList.add('active');
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function startSlider() {
+      slideInterval = setInterval(nextSlide, SLIDE_DURATION);
+    }
+
+    function resetSlider() {
+      clearInterval(slideInterval);
+      startSlider();
+    }
+
+    // Navigate to courses page filtered by module
+    function goToModuleCourses(module) {
+      window.location.href = `/courses?module=${module}`;
+    }
+
+    // Click on indicators
+    indicators.forEach(btn => {
+      btn.addEventListener('click', () => {
+        goToSlide(parseInt(btn.dataset.slide));
+        resetSlider();
+      });
+    });
+
+    // Pause on hover, resume on leave
+    const heroSection = document.querySelector('.hero');
+    heroSection.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    heroSection.addEventListener('mouseleave', startSlider);
+
+    startSlider();
+  </script>
+</body>
+</html>

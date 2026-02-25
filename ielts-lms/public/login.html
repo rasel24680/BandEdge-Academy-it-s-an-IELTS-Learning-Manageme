@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - BandEdge Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--light-gray);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin-bottom: 28px;
+    }
+    .auth-tab {
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+      font-size: 14px;
+      font-family: var(--font);
+      border-radius: 6px;
+    }
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+    .auth-content { display: none; }
+    .auth-content.active { display: block; animation: fadeIn 0.3s ease; }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .info-box {
+      background: var(--info-bg);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.6;
+      border: 1px solid rgba(59, 130, 246, 0.1);
+    }
+    .info-box strong { color: var(--primary); }
+    .password-toggle {
+      position: relative;
+    }
+    .password-toggle input {
+      padding-right: 44px;
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 16px;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo"><img src="/images/logo.png" alt="BandEdge Academy" style="height: 36px; vertical-align: middle; margin-right: 8px;">BandEdge Academy</div>
+      <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="auth-container">
+    <div class="auth-form">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to continue your IELTS journey</p>
+
+      <div class="alert-container" id="alert-container"></div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Login Tab -->
+      <div id="login-content" class="auth-content active">
+        <div class="role-selector">
+          <div class="role-option active" onclick="selectRole('student', this)">
+            <input type="radio" id="student-role" name="role" value="student" checked>
+            <label for="student-role" style="cursor: pointer;">
+              <div style="font-size: 22px; margin-bottom: 4px;">👨‍🎓</div>
+              <div>Student</div>
+            </label>
+          </div>
+          <div class="role-option" onclick="selectRole('admin', this)">
+            <input type="radio" id="admin-role" name="role" value="admin">
+            <label for="admin-role" style="cursor: pointer;">
+              <div style="font-size: 22px; margin-bottom: 4px;">👨‍💼</div>
+              <div>Admin</div>
+            </label>
+          </div>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-toggle">
+              <input type="password" id="password" name="password" required placeholder="Enter your password">
+              <button type="button" class="toggle-btn" onclick="togglePassword('password', this)">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top: 8px; padding: 12px;">Sign In</button>
+        </form>
+
+        <div class="info-box">
+          <strong>Demo Admin:</strong> mezabur284352@gmail.com / Rasel123<br>
+          <strong>Demo Student:</strong> student@gmail.com / Student123
+        </div>
+      </div>
+
+      <!-- Signup Tab -->
+      <div id="signup-content" class="auth-content">
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" name="name" required placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="password-toggle">
+              <input type="password" id="signup-password" name="password" required placeholder="Min. 8 characters">
+              <button type="button" class="toggle-btn" onclick="togglePassword('signup-password', this)">👁️</button>
+            </div>
+            <div class="help-text">Must be at least 8 characters long</div>
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm-password">Confirm Password</label>
+            <input type="password" id="signup-confirm-password" name="confirmPassword" required placeholder="Re-enter your password">
+          </div>
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label style="display: flex; align-items: center; font-weight: 400; cursor: pointer; gap: 8px; font-size: 13px; color: var(--text-light);">
+              <input type="checkbox" id="signup-terms" name="terms" required style="width: 16px; height: 16px; accent-color: var(--primary);">
+              I agree to the Terms of Service and Privacy Policy
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="padding: 12px;">Create Account</button>
+        </form>
+
+        <div class="info-box" style="background: var(--success-bg); border-color: rgba(16,185,129,0.1);">
+          <strong style="color: #065f46;">Student Account</strong> — You'll be able to enroll in courses, access materials, and submit assignments.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    let selectedRole = 'student';
+
+    function switchTab(tab) {
+      document.getElementById('login-content').classList.remove('active');
+      document.getElementById('signup-content').classList.remove('active');
+      document.querySelectorAll('.auth-tab').forEach(btn => btn.classList.remove('active'));
+
+      if (tab === 'login') {
+        document.getElementById('login-content').classList.add('active');
+        document.querySelectorAll('.auth-tab')[0].classList.add('active');
+      } else {
+        document.getElementById('signup-content').classList.add('active');
+        document.querySelectorAll('.auth-tab')[1].classList.add('active');
+      }
+    }
+
+    function selectRole(role, element) {
+      selectedRole = role;
+      document.querySelectorAll('.role-option').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      document.getElementById(`${role}-role`).checked = true;
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Signing in...';
+      btn.disabled = true;
+
+      try {
+        const result = await Auth.login(email, password, selectedRole);
+        showAlert('Login successful! Redirecting...', 'success');
+        setTimeout(() => { redirectTo('/dashboard'); }, 800);
+      } catch (error) {
+        showAlert(error.message || 'Login failed. Please check your credentials.', 'error');
+        btn.textContent = 'Sign In';
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      const confirmPassword = document.getElementById('signup-confirm-password').value;
+      const terms = document.getElementById('signup-terms').checked;
+      const btn = e.target.querySelector('button[type="submit"]');
+
+      if (!terms) { showAlert('Please agree to the Terms of Service.', 'error'); return; }
+      if (password.length < 8) { showAlert('Password must be at least 8 characters.', 'error'); return; }
+      if (password !== confirmPassword) { showAlert('Passwords do not match.', 'error'); return; }
+
+      btn.textContent = 'Creating account...';
+      btn.disabled = true;
+
+      try {
+        await Auth.signup(name, email, password, confirmPassword);
+        showAlert('Account created successfully! Please sign in.', 'success');
+        setTimeout(() => {
+          document.getElementById('signup-form').reset();
+          switchTab('login');
+          document.getElementById('email').value = email;
+          document.getElementById('password').focus();
+        }, 1200);
+      } catch (error) {
+        showAlert(error.message || 'Signup failed. Please try again.', 'error');
+      }
+      btn.textContent = 'Create Account';
+      btn.disabled = false;
+    });
+
+    document.getElementById('admin-role').addEventListener('change', () => {
+      document.getElementById('email').value = 'mezabur284352@gmail.com';
+      document.getElementById('password').value = 'Rasel123';
+    });
+
+    document.getElementById('student-role').addEventListener('change', () => {
+      document.getElementById('email').value = '';
+      document.getElementById('password').value = '';
+    });
+  </script>
+</body>
+</html>
